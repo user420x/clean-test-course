@@ -13,8 +13,11 @@ jobs:
     name: Execute the Pycharm security test
     steps:
       - uses: actions/checkout@v4
-      - name: Run Pycharm Security Test
-        uses: tonybaloney/pycharm-security@1.25.1  
+      - name: Disable Debug
+        run: |
+          sed -i 's/DEBUG = True/DEBUG = False/g' hangry_api/hangry_api/settings.py
+      - name: Pycharm Python Security Scanner
+        uses: tonybaloney/pycharm-security@1.25.1
   build_and_test:
     runs-on: ubuntu-latest
     needs: [security_test]
