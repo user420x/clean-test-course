@@ -15,6 +15,19 @@ jobs:
       - run: npm install
       - name: Run functional tests
         run: npm test -- --coverage --watchAll=false
+  security_test:
+    needs: [deploy]
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - name: ZAP Baseline Scan
+        uses: zaproxy/action-baseline@v0.15.0
+        with:
+          target: 'http://hangryhippo.quantic.host'
+          rules_file_name: 'owasp-zap-rules/rules.json'
   deploy:
     needs: [function_test]
     runs-on: ubuntu-latest
